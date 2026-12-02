@@ -1,0 +1,49 @@
+```
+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
+
+// locally - WSL - Ubuntu
+
+sudo apt update -y
+sudo apt list --upgradable
+sudo apt upgrade -y
+sudo apt install git -y
+git --version
+sudo apt install -y openjdk-21-jdk
+java --version
+sudo apt install maven -y 
+mvn -v 
+
+# troubleshoot 
+
+sed -i.bak '/^[[:space:]]*#/d' .mvn/maven.config
+mvn -v
+mvn clean package
+
+git clone https://github.com/atulkamble/java-maven-helloworld
+cd java-maven-helloworld
+code .
+
+mvn validate
+mvn compile
+
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
+
+mvn test
+
+rm target/hello-maven-1.0-SNAPSHOT.jar 
+
+mvn package   
+mvn verify 
+mvn install
+mvn deploy 
+
+mvn clean verify 
+mvn clean install 
+mvn clean deploy
+
+mvn exec:java
+
+java -jar target/hello-maven-1.0-SNAPSHOT.jar
+
+```
